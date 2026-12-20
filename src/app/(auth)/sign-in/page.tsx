@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { getFirebaseClient } from "@/lib/firebase.client";
+import { safeNextPath } from "@/lib/safe-next";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function SignInPage() {
       const cred = await signInWithEmailAndPassword(auth, email, password);
       const token = await cred.user.getIdTokenResult();
       const role = token.claims.role as string | undefined;
-      router.push(role === "instructor" ? "/instructor" : role === "admin" || role === "super_admin" ? "/admin" : "/dashboard");
+      router.push(safeNextPath() ?? (role === "instructor" ? "/instructor" : role === "admin" || role === "super_admin" ? "/admin" : "/dashboard"));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {

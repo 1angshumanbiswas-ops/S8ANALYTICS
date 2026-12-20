@@ -1,28 +1,40 @@
-// Free downloadable/interactive guide, shown on the catalogue under its category.
-// The guide itself is a static page in /public/guides/<slug>/ (opens in a new tab).
+"use client";
 
-export interface Guide {
-  slug: string;
-  title: string;
-  blurb: string;
-  categoryId: string;
-  pdfFile: string;
-  icon?: string; // optional app icon shown on this card only
+import { useState } from "react";
+import type { User } from "firebase/auth";
+import { useAuth } from "@/lib/auth-context";
+import { GUIDES, type Guide } from "@/lib/guides";
+
+// Fetches the PDF with the learner's sign-in token (the file is not publicly reachable) and saves it.
+export async function downloadGuidePdf(user: User, guide: Guide) {
+  const token = await user.getIdToken();
+  const res = await fetch(`/api/guides/${guide.slug}?file=pdf`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error("Could not load the PDF. Please sign in again and retry.");
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = guide.pdfFile;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-export const GUIDES: Guide[] = [
-  {
-    slug: "claude-duet-90-day-tracker",
-    title: "Claude Duet learning Guide",
-    blurb: "Build a 90-day progress tracker that comes to you: anchor, measure, nudge and review, with copy-ready prompts. About 60 minutes, no code.",
-    categoryId: "ai",
-    pdfFile: "Claude-Duet-90-Day-Tracker-Guide.pdf",
-    icon: "claude-duet-icon.png",
-  },
-];
-
 export function GuideCard({ guide }: { guide: Guide }) {
-  const href = `/guides/${guide.slug}/index.html`;
+  const { user } = useAuth();
+  const [error, setError] = useState<string | null>(null);
+  const href = `/guides/${guide.slug}`;
+
+  async function onDownload() {
+    if (!user) return;
+    setError(null);
+    try {
+      await downloadGuidePdf(user, guide);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Download failed");
+    }
+  }
+
   return (
     <div className="group relative flex flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-300 hover:shadow">
       <div className="flex items-center gap-3">
@@ -51,19 +63,39 @@ export function GuideCard({ guide }: { guide: Guide }) {
         <span className="font-semibold text-emerald-700">Free</span>
         <span className="text-sm text-emerald-800 underline-offset-2 group-hover:underline">Open the guide →</span>
       </div>
-      <a
-        href={`/guides/${guide.slug}/${guide.pdfFile}`}
-        target="_blank"
-        rel="noopener"
-        className="relative z-10 mt-2 w-fit text-sm text-slate-500 underline hover:text-emerald-800"
+      <button
+        type="button"
+        onClick={onDownload}
+        className="relative z-10 mt-2 w-fit text-left text-sm text-slate-500 underline hover:text-emerald-800"
       >
         Download PDF
-      </a>
+      </button>
+      {error && <p className="relative z-10 mt-1 text-xs text-red-600">{error}</p>}
       {guide.icon && (
         <p className="mt-3 text-xs text-slate-400">
           Independent guide by S8 Analytics. Claude and Claude Duet are products of Anthropic; not affiliated or endorsed.
         </p>
       )}
     </div>
+  );
+}
+
+// Shows the free guides for a category, but only to signed-in learners. Signed-out visitors see nothing.
+export function GuideSection({ categoryId }: { categoryId: string }) {
+  const { user, loading } = useAuth();
+  const guides = GUIDES.filter((g) => g.categoryId === categoryId);
+  if (loading || !user || guides.length === 0) return null;
+  return (
+    <section aria-label="Free guides" className="mt-8">
+      <h2 className="text-lg font-bold text-slate-900">Free guides</h2>
+      <p className="mb-3 text-xs text-slate-500">
+        {guides.length} {guides.length === 1 ? "guide" : "guides"}, free for signed-in learners
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {guides.map((g) => (
+          <GuideCard key={g.slug} guide={g} />
+        ))}
+      </div>
+    </section>
   );
 }

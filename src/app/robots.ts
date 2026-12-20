@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: ["/", "/instructor/apply"],
-      disallow: ["/admin", "/instructor/", "/dashboard", "/learn", "/api", "/sign-in", "/sign-up"],
+      disallow: ["/admin", "/instructor/", "/dashboard", "/learn", "/guides", "/api", "/sign-in", "/sign-up"],
     },
     sitemap: "https://learn.s8analytics.com/sitemap.xml",
   };

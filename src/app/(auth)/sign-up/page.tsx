@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { getFirebaseClient } from "@/lib/firebase.client";
 import type { UserRole } from "@/lib/types";
+import { safeNextPath } from "@/lib/safe-next";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -31,7 +32,7 @@ export default function SignUpPage() {
       });
       await cred.user.getIdToken(true);
 
-      router.push(role === "instructor" ? "/instructor" : "/dashboard");
+      router.push(role === "instructor" ? "/instructor" : safeNextPath() ?? "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign up failed");
     } finally {

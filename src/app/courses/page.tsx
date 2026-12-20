@@ -3,7 +3,7 @@ import { listPublishedCourses, getInstructor } from "@/lib/queries";
 import { CourseCard } from "@/components/course-card";
 import { CATEGORIES, categoryHref } from "@/lib/types";
 import Link from "next/link";
-import { GUIDES, GuideCard } from "@/components/guide-card";
+import { GuideSection } from "@/components/guide-card";
 
 export const dynamic = "force-dynamic";
 
@@ -44,8 +44,6 @@ export default async function CoursesPage({
     }
   }
 
-  const guides = category ? GUIDES.filter((g) => g.categoryId === category) : [];
-
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="text-2xl font-semibold text-slate-900">Course catalogue</h1>
@@ -67,19 +65,13 @@ export default async function CoursesPage({
         ))}
       </div>
 
-      {guides.length > 0 && (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {guides.map((g) => (
-            <GuideCard key={g.slug} guide={g} />
-          ))}
-        </div>
-      )}
+      {category && <GuideSection categoryId={category} />}
 
-      {courses.length === 0 && guides.length === 0 ? (
+      {courses.length === 0 ? (
         <p className="mt-10 text-sm text-slate-500">
           No published courses yet in this category. Run the seed script (see README) to populate demo data.
         </p>
-      ) : courses.length === 0 ? null : (
+      ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
             <CourseCard key={course.courseId} course={course} instructorName={instructorNames.get(course.instructorId)} />
