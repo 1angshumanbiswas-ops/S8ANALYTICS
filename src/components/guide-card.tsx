@@ -46,11 +46,11 @@ export function GuideCard({ guide }: { guide: Guide }) {
           <span className="relative z-10 flex h-full w-full items-center justify-center text-sm font-bold tracking-tight text-white">S8</span>
         </span>
       </div>
-      <p className="mt-4 text-xs font-medium uppercase tracking-wide text-emerald-700">Student guide</p>
+      <p className="mt-4 text-xs font-medium uppercase tracking-wide text-emerald-700">Free guide</p>
       <div className="mt-1 flex items-center gap-3">
         {guide.icon && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/guides/${guide.slug}/${guide.icon}`} alt="" className="h-12 w-12 shrink-0 rounded-xl" />
+          <img src={`/guides/${guide.slug}/${guide.icon}`} alt="Claude Duet app icon" className="h-12 w-12 shrink-0 rounded-xl" />
         )}
         <h3 className="font-semibold text-slate-900">
           <a href={href} target="_blank" rel="noopener" className="after:absolute after:inset-0 after:content-['']">
@@ -60,6 +60,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
       </div>
       <p className="mt-2 text-sm text-slate-600">{guide.blurb}</p>
       <div className="mt-3 flex items-baseline gap-3">
+        <span className="font-semibold text-emerald-700">Free</span>
         <span className="text-sm text-emerald-800 underline-offset-2 group-hover:underline">Open the guide →</span>
       </div>
       <button
@@ -70,21 +71,25 @@ export function GuideCard({ guide }: { guide: Guide }) {
         Download PDF
       </button>
       {error && <p className="relative z-10 mt-1 text-xs text-red-600">{error}</p>}
-      {guide.note && <p className="mt-3 text-xs text-slate-400">{guide.note}</p>}
+      {guide.icon && (
+        <p className="mt-3 text-xs text-slate-400">
+          Independent guide by S8 Analytics. Claude and Claude Duet are products of Anthropic; not affiliated or endorsed.
+        </p>
+      )}
     </div>
   );
 }
 
-// Shows the guides for a category, but only to signed-in learners. Signed-out visitors see nothing.
+// Shows the free guides for a category, but only to signed-in learners. Signed-out visitors see nothing.
 export function GuideSection({ categoryId }: { categoryId: string }) {
   const { user, loading } = useAuth();
   const guides = GUIDES.filter((g) => g.categoryId === categoryId);
   if (loading || !user || guides.length === 0) return null;
   return (
-    <section aria-label="Guides" className="mt-8">
-      <h2 className="text-lg font-bold text-slate-900">Guides</h2>
+    <section aria-label="Free guides" className="mt-8">
+      <h2 className="text-lg font-bold text-slate-900">Free guides</h2>
       <p className="mb-3 text-xs text-slate-500">
-        {guides.length} {guides.length === 1 ? "guide" : "guides"} for signed-in learners
+        {guides.length} {guides.length === 1 ? "guide" : "guides"}, free for signed-in learners
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {guides.map((g) => (
