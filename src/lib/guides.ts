@@ -10,13 +10,7 @@ export interface Guide {
   icon?: string; // optional app icon shown on this card only (kept in /public/guides/<slug>/)
 }
 
-export const GUIDES: Guide[] = [
-  {
-    slug: "claude-duet-90-day-tracker",
-    title: "Claude Duet learning Guide",
-    blurb: "Build a 90-day progress tracker that comes to you: anchor, measure, nudge and review, with copy-ready prompts. About 60 minutes, no code.",
-    categoryId: "ai",
-    pdfFile: "Claude-Duet-90-Day-Tracker-Guide.pdf",
-    icon: "claude-duet-icon.png",
-  },
-];
+// The Claude Duet guide moved to Topmate as a paid PDF, so there are no free guides right now.
+// Leaving this list empty hides the "Free guides" section and the /guides pages; /api/guides returns 404.
+// To add a free guide again, put its files in /private-guides/<slug>/ and add an entry here.
+export const GUIDES: Guide[] = [];
