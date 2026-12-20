@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Duet: Build Guide - The 90-Day Tracker</title>
+<meta name="claude:search" content="An interactive build guide for setting up a 90-day progress tracker with an always-on AI assistant. Fill in your details once and they flow into copy-ready prompts for five steps: anchor, measure, nudge, review and reset. Includes a goal-type explorer, a weekly scorecard calculator and a done checklist. Tricolour saffron, white and green design; also known as a goal tracker how-to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--saf:#ff9933;--saf-d:#c2610a;--grn:#138808;--grn-d:#0d6606;--navy:#000080;--ink:#0b0d3a;--ink2:#3b3f63;--cream:#fff7ec;--line:#eadfce;--mint:#eaf6e8;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+<style>
+.stripe{display:flex;height:8px}.stripe i{flex:1}.stripe i:nth-child(1){background:var(--saf)}.stripe i:nth-child(2){background:#fff;box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 var(--line)}.stripe i:nth-child(3){background:var(--grn)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--cream),#fff);padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero svg.chakra{position:absolute;right:-90px;top:-70px;width:420px;height:420px;opacity:.09;color:var(--navy)}
+.pill{display:inline-block;background:var(--navy);color:#fff;font:600 13px Poppins,sans-serif;letter-spacing:.04em;padding:7px 16px;border-radius:999px}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:18px 0 14px;max-width:16em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,153,51,.45) 62%)}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:36em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.facts span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.facts b{color:var(--grn-d)}
+.note{margin-top:22px;max-width:40em;font-size:14px;background:#fff;border-left:4px solid var(--saf);padding:10px 14px;border-radius:0 10px 10px 0;color:var(--ink2)}
+</style>
+<header class="hero">
+  <svg class="chakra" id="chakra" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <div class="wrap">
+    <span class="pill">Claude Duet: Build Guide</span>
+    <h1>Build a tracker that <em>comes to you</em></h1>
+    <p class="lead">Set up a 90-day progress tracker with Claude Duet in one evening. After that, it messages you with your numbers, so you only spend about five minutes a week on it.</p>
+    <div class="facts"><span><b>Setup</b> about 60 min</span><span><b>Weekly</b> about 5 min</span><span><b>Result</b> 3 outcomes, 1 scorecard</span><span><b>Code</b> none</span></div>
+    <p class="note"><b>Access note.</b> Claude Duet is available on paid Claude plans (Pro, Max, Ultra and Team) in supported countries, with no waitlist, as an app on iOS and Android and on the web at claude.ai. As of December 2026 it is not yet offered in the EEA, UK or Switzerland. Check availability for your country and the current screens in the app, as they may differ from this guide.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Guide sections"><div class="wrap">
+  <a href="#method">Method</a><a href="#details">Your details</a><a href="#s0">Step 0</a><a href="#s1">Brief</a><a href="#s2">Anchor</a><a href="#s3">Measure</a><a href="#s4">Nudge</a><a href="#s5">Review</a><a href="#fix">Fixes</a><a href="#done">Done</a>
+</div></nav>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;font:500 14px Inter,sans-serif;color:var(--ink2);padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--cream);color:var(--ink)}
+</style>
+
+<main>
+<style>
+section.blk{padding:44px 0 8px;scroll-margin-top:56px}
+.kicker{font:600 12px Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--grn-d);display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.kicker::before{content:"";width:26px;height:3px;background:linear-gradient(90deg,var(--saf) 50%,var(--grn) 50%);border-radius:2px}
+section.blk h2{font-size:clamp(24px,4vw,32px);margin-bottom:10px}
+section.blk>.wrap>p{color:var(--ink2);max-width:42em;margin-bottom:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;border-top:4px solid var(--saf)}
+.card:nth-child(even){border-top-color:var(--grn)}
+.card .n{font:700 13px Poppins,sans-serif;color:var(--saf-d)}
+.card:nth-child(even) .n{color:var(--grn-d)}
+.card h3{font-size:18px;margin:4px 0 6px}
+.card p{font-size:14.5px;color:var(--ink2)}
+section.blk>.wrap>p.rule,.rule{margin-top:16px;background:var(--navy);color:#fff;max-width:none;border-radius:var(--r);padding:14px 18px;font-size:15px}
+.rule b{color:var(--saf)}
+</style>
+<section class="blk" id="method"><div class="wrap">
+  <div class="kicker">The method</div>
+  <h2>Anchor. Measure. Nudge. Review.</h2>
+  <p>Most goal trackers fail because you have to remember to open them. This one flips that: you tell Duet what matters and how to count it, and Duet reaches out on a rhythm you chose. Four moves, in this order.</p>
+  <div class="grid4">
+    <div class="card"><span class="n">01</span><h3>Anchor</h3><p>Turn wishes into three outcomes you can finish in 90 days.</p></div>
+    <div class="card"><span class="n">02</span><h3>Measure</h3><p>Give each outcome one number and one place where that number lives.</p></div>
+    <div class="card"><span class="n">03</span><h3>Nudge</h3><p>Pick the days Duet checks in, and what each check-in must contain.</p></div>
+    <div class="card"><span class="n">04</span><h3>Review</h3><p>A Friday scorecard and a 30-day reset, so the plan stays honest.</p></div>
+  </div>
+  <p class="rule"><b>One rule runs through every step:</b> you decide what leaves your hands. Duet usually asks before it sends, pays or deletes, but not in every case, so write that limit into your brief and check what it proposes.</p>
+</div></section>
+
+<style>
+.form{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.form label{display:block;font:600 13px Poppins,sans-serif;color:var(--ink2);margin-bottom:4px}
+.form input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #cdbfa8;border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+.form .full{grid-column:1/-1}
+.sample{font-size:13px;color:var(--ink2);margin-top:10px}
+</style>
+<section class="blk" id="details"><div class="wrap">
+  <div class="kicker">Fill in once</div>
+  <h2>Your details</h2>
+  <p>Type below and every prompt in this guide updates. The sample answers show a solo consultant; replace them with yours.</p>
+  <div class="form">
+    <div><label for="k-name">Your first name</label><input id="k-name" data-k="name" value="Rohan" autocomplete="off"></div>
+    <div><label for="k-role">What you do</label><input id="k-role" data-k="role" value="independent marketing consultant" autocomplete="off"></div>
+    <div class="full"><label for="k-o1">Outcome 1 (a result, not a task)</label><input id="k-o1" data-k="o1" value="Sign 3 new retainer clients" autocomplete="off"></div>
+    <div><label for="k-m1">Number to count</label><input id="k-m1" data-k="m1" value="signed retainers" autocomplete="off"></div>
+    <div><label for="k-t1">Target by day 90</label><input id="k-t1" data-k="t1" value="3" inputmode="decimal" autocomplete="off"></div>
+    <div class="full"><label for="k-o2">Outcome 2</label><input id="k-o2" data-k="o2" value="Publish 12 case-study posts" autocomplete="off"></div>
+    <div><label for="k-m2">Number to count</label><input id="k-m2" data-k="m2" value="posts published" autocomplete="off"></div>
+    <div><label for="k-t2">Target by day 90</label><input id="k-t2" data-k="t2" value="12" inputmode="decimal" autocomplete="off"></div>
+    <div class="full"><label for="k-o3">Outcome 3</label><input id="k-o3" data-k="o3" value="Walk 5 days a week for 12 weeks" autocomplete="off"></div>
+    <div><label for="k-m3">Number to count</label><input id="k-m3" data-k="m3" value="walking days (total)" autocomplete="off"></div>
+    <div><label for="k-t3">Target by day 90</label><input id="k-t3" data-k="t3" value="60" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="k-mon">Monday plan at</label><input id="k-mon" data-k="mon" value="9:00 am" autocomplete="off"></div>
+    <div><label for="k-wed">Wednesday pulse at</label><input id="k-wed" data-k="wed" value="1:00 pm" autocomplete="off"></div>
+    <div><label for="k-fri">Friday scorecard at</label><input id="k-fri" data-k="fri" value="5:30 pm" autocomplete="off"></div>
+    <div><label for="k-tz">Time zone</label><input id="k-tz" data-k="tz" value="IST (India)" autocomplete="off"></div>
+  </div>
+  <p class="sample">Sample data shown. Nothing you type leaves this page.</p>
+</div></section>
+
+<style>
+.steps{display:grid;gap:10px;margin:14px 0}
+.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--grn);flex:none}
+.chk b{display:block;font:600 15.5px Poppins,sans-serif}
+.chk span{font-size:14px;color:var(--ink2)}
+.chk:has(input:checked){background:var(--mint);border-color:#9fd39a}
+</style>
+<section class="blk" id="s0"><div class="wrap">
+  <div class="kicker">Step 0 - 10 minutes</div>
+  <h2>Before you start</h2>
+  <p>Duet works through the apps you connect, and it can use the memories, skills and connectors already on your Claude account. Connect only what your three outcomes need.</p>
+  <div class="steps">
+    <label class="chk"><input type="checkbox" id="c-acc"><div><b>Get into Duet</b><span>Open the Claude Duet app on iOS or Android, or use claude.ai, signed in to your own Claude account on a paid plan. If Duet is not offered in your country yet, you can run the same method in regular Claude, with a Project that holds your tracker.</span></div></label>
+    <label class="chk"><input type="checkbox" id="c-cal"><div><b>Connect your calendar</b><span>Almost every outcome needs time blocked. A calendar lets Duet see whether the week can hold your plan.</span></div></label>
+    <label class="chk"><input type="checkbox" id="c-src"><div><b>Pick one source of truth per outcome</b><span>A spreadsheet, your inbox, your calendar or simply you. Decide now, and connect only the apps you will really use.</span></div></label>
+    <label class="chk"><input type="checkbox" id="c-ok"><div><b>Check how approvals work</b><span>Duet usually checks with you before important actions such as sending email or buying something, but not always, for example when it runs a scheduled task. That is why the brief in Step 1 states your own limits.</span></div></label>
+  </div>
+</div></section>
+
+<style>
+.code{position:relative;margin:16px 0 6px;background:#0b0d3a;color:#eef0ff;border-radius:var(--r);padding:50px 18px 18px;border-top:5px solid var(--saf)}
+.code .lbl{position:absolute;top:14px;left:16px;background:var(--grn);color:#fff;font:600 11px Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+.code pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code [data-f]{color:#ffc27a;font-weight:600}
+.code .sec{color:#8fe08a;font-weight:600}
+.copy{position:absolute;top:10px;right:12px;font:600 13px Poppins,sans-serif;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:8px 16px;min-height:38px;cursor:pointer}
+.copy.ok{background:var(--saf)}
+.tip{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.tip b{color:var(--ink)}
+</style>
+<section class="blk" id="s1"><div class="wrap">
+  <div class="kicker">Step 1 - 5 minutes</div>
+  <h2>Brief Duet</h2>
+  <p>Your first message sets the working agreement. Paste this as your opening message, then read its reply carefully. If its summary of you is wrong, correct it now.</p>
+  <div class="code"><span class="lbl">Brief prompt</span><button class="copy" type="button">Copy prompt</button><pre id="p1">You are my progress partner for the next 90 days. Here is who I am and how I want you to work.
+
+<span class="sec">ME</span>
+I am <span data-f="name">Rohan</span>, working as <span data-f="role">independent marketing consultant</span>. My time zone is <span data-f="tz">IST (India)</span>.
+
+<span class="sec">MY THREE OUTCOMES (next 90 days)</span>
+1. <span data-f="o1">Sign 3 new retainer clients</span> - counted as <span data-f="m1">signed retainers</span>, target <span data-f="t1">3</span>
+2. <span data-f="o2">Publish 12 case-study posts</span> - counted as <span data-f="m2">posts published</span>, target <span data-f="t2">12</span>
+3. <span data-f="o3">Walk 5 days a week for 12 weeks</span> - counted as <span data-f="m3">walking days (total)</span>, target <span data-f="t3">60</span>
+
+<span class="sec">HOW I WANT YOU TO WORK</span>
+- Message me first, on a rhythm I will confirm. Do not wait for me to open a chat.
+- Keep every check-in under 120 words, with the number first.
+- Ask at most two questions at a time.
+- If a number is missing or is your estimate, say so plainly. Never invent one.
+- Before you send, post, pay, delete or sign anything, show me the exact action and wait for my OK.
+
+<span class="sec">REPLY WITH</span>
+1. Your understanding of me and my outcomes, in 5 lines.
+2. What you still need from me.
+3. Which of my connected apps you would read, and why.</pre></div>
+  <p class="tip"><b>What good looks like:</b> a short reply that repeats your outcomes correctly and asks for what is missing, not a long motivational essay.</p>
+</div></section>
+
+<section class="blk" id="s2"><div class="wrap">
+  <div class="kicker">Step 2 - 10 minutes</div>
+  <h2>Anchor your outcomes</h2>
+  <p>Weak goals sound like tasks ("work on content") or wishes ("get fit"). Ask Duet to pressure-test yours so each one is a result, countable, and finishable in 90 days.</p>
+  <div class="code"><span class="lbl">Anchor prompt</span><button class="copy" type="button">Copy prompt</button><pre id="p2">Sharpen my three outcomes. Test each one against four questions:
+1. Is it a result, or just a task?
+2. Can it be counted with one number?
+3. Can it realistically be finished in 90 days?
+4. Does it clash with what my calendar shows for the next 90 days?
+
+Rewrite any that fail, and tell me what you changed and why.
+
+Then give me one table with these columns: outcome, the number, target, pace needed per week, and the first small action for this week. Ask me before you lock anything in.</pre></div>
+  <p class="tip"><b>Pace rule:</b> divide the target by about 13 weeks. If the weekly pace feels silly, the target is the problem. Change it now, not in week 9.</p>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.tabs button{font:600 14px Poppins,sans-serif;background:#fff;border:1.5px solid var(--line);color:var(--ink2);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--saf);border-color:var(--saf);color:var(--ink)}
+.pane{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.pane[hidden]{display:none}
+.pane h3{font-size:18px;margin-bottom:10px}
+.pane dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;font-size:15px}
+.pane dt{font:600 13px Poppins,sans-serif;color:var(--grn-d);padding-top:2px}
+.pane dd{color:var(--ink)}
+@media (max-width:520px){.pane dl{grid-template-columns:1fr}.pane dt{padding-top:6px}}
+</style>
+<section class="blk" id="s3"><div class="wrap">
+  <div class="kicker">Step 3 - 15 minutes</div>
+  <h2>Wire up the measure</h2>
+  <p>An outcome without a number is just a hope. Explore how four common kinds of goal become one countable number, and where that number can live.</p>
+  <div class="tabs" role="tablist" aria-label="Goal type">
+    <button type="button" role="tab" id="t-0" aria-selected="true" aria-controls="g-0">Revenue</button>
+    <button type="button" role="tab" id="t-1" aria-selected="false" aria-controls="g-1">Learning</button>
+    <button type="button" role="tab" id="t-2" aria-selected="false" aria-controls="g-2">Health habit</button>
+    <button type="button" role="tab" id="t-3" aria-selected="false" aria-controls="g-3">Launch</button>
+  </div>
+  <div class="pane" id="g-0" role="tabpanel" aria-labelledby="t-0"><h3>Revenue and clients</h3><dl><dt>Sample outcome</dt><dd>Sign 3 new retainer clients</dd><dt>The one number</dt><dd>Signed retainers (count), with proposals sent as the early signal</dd><dt>Where it lives</dt><dd>Your inbox (signed confirmations) or a simple sheet you update</dd><dt>Friday question</dt><dd>"Which two live proposals could close in the next 14 days?"</dd></dl></div>
+  <div class="pane" id="g-1" role="tabpanel" aria-labelledby="t-1" hidden><h3>Learning a skill</h3><dl><dt>Sample outcome</dt><dd>Finish one course and ship one project</dd><dt>The one number</dt><dd>Hours of focused study per week, plus modules completed</dd><dt>Where it lives</dt><dd>Calendar blocks marked "study", and you for modules</dd><dt>Friday question</dt><dd>"Which block did you skip, and what replaced it?"</dd></dl></div>
+  <div class="pane" id="g-2" role="tabpanel" aria-labelledby="t-2" hidden><h3>Health habit</h3><dl><dt>Sample outcome</dt><dd>Walk 5 days a week for 12 weeks</dd><dt>The one number</dt><dd>Walking days this week (0 to 7)</dd><dt>Where it lives</dt><dd>You, with one reply each evening, or a calendar entry you tick off</dd><dt>Friday question</dt><dd>"What is the one thing that stops a walk, and can we plan around it?"</dd></dl></div>
+  <div class="pane" id="g-3" role="tabpanel" aria-labelledby="t-3" hidden><h3>Launching something</h3><dl><dt>Sample outcome</dt><dd>Release version one to 20 real users</dd><dt>The one number</dt><dd>Milestones done out of a list of ten, then users onboarded</dd><dt>Where it lives</dt><dd>A task list or sheet you keep, which Duet reads each week</dd><dt>Friday question</dt><dd>"What is the next milestone, and what is blocking it?"</dd></dl></div>
+  <div class="code"><span class="lbl">Measure prompt</span><button class="copy" type="button">Copy prompt</button><pre id="p3">For each of my three outcomes, tell me where its number lives: my calendar, my email, a spreadsheet, or only with me.
+
+- Where the number lives in an app you can read, read it each week and tell me where you found it.
+- Where it lives only with me, ask me one short question to get it.
+
+Then set up one tracker with these columns: outcome, target, pace per week, actual so far, status, and a one-line note. Tell me exactly where it is kept so I can open it myself.
+
+Start with <span data-f="o1">Sign 3 new retainer clients</span> (<span data-f="m1">signed retainers</span>) and show me before you do the other two.</pre></div>
+</div></section>
+
+<style>
+.rhythm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.day{border-radius:var(--r);padding:16px 18px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden}
+.day::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px}
+.day.m::before{background:var(--saf)}.day.w::before{background:var(--navy)}.day.f::before{background:var(--grn)}
+.day h3{font-size:17px}
+.day .t{font:600 13px Poppins,sans-serif;color:var(--saf-d);margin:2px 0 6px}
+.day.f .t{color:var(--grn-d)}.day.w .t{color:var(--navy)}
+.day p{font-size:14.5px;color:var(--ink2)}
+</style>
+<section class="blk" id="s4"><div class="wrap">
+  <div class="kicker">Step 4 - 10 minutes</div>
+  <h2>Set the nudge</h2>
+  <p>Three touches a week is enough. Too many and you will start ignoring them. Your times from the details form appear below.</p>
+  <div class="rhythm">
+    <div class="day m"><h3>Monday: plan</h3><div class="t"><span data-f="mon">9:00 am</span></div><p>Three moves for the week, one per outcome, checked against your calendar.</p></div>
+    <div class="day w"><h3>Wednesday: pulse</h3><div class="t"><span data-f="wed">1:00 pm</span></div><p>One question per outcome, and only for outcomes that are behind pace.</p></div>
+    <div class="day f"><h3>Friday: scorecard</h3><div class="t"><span data-f="fri">5:30 pm</span></div><p>Actual against pace, a status for each outcome, and one move for next week.</p></div>
+  </div>
+  <div class="code"><span class="lbl">Nudge prompt</span><button class="copy" type="button">Copy prompt</button><pre id="p4">Set my rhythm in <span data-f="tz">IST (India)</span>:
+- Monday at <span data-f="mon">9:00 am</span>: a plan for the week with three moves, one per outcome, checked against my calendar.
+- Wednesday at <span data-f="wed">1:00 pm</span>: a midweek pulse. Ask one question per outcome, and only for outcomes that are behind pace.
+- Friday at <span data-f="fri">5:30 pm</span>: the scorecard (see my next message for its format).
+
+If I do not reply, wait one day, ask once more, then stay quiet until the next slot. Never message me outside these times unless something needs my approval or a deadline in my calendar is at risk.
+
+Repeat this schedule back to me in your own words before you start, so I can confirm it.</pre></div>
+  <p class="tip"><b>Test it:</b> after confirming, ask Duet to send a sample Monday message right now. Fix the length and tone today, not in week three.</p>
+</div></section>
+
+<style>
+.calc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.calc h3{font-size:18px;margin-bottom:4px}
+.calc .sub{font-size:14px;color:var(--ink2);margin-bottom:12px}
+.crow{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.crow.head{border-top:0;font:600 12px Poppins,sans-serif;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;padding-top:0}
+.crow input{width:100%;font:16px Inter,sans-serif;padding:8px 10px;border:1px solid #cdbfa8;border-radius:10px;min-height:42px}
+.crow .nm{font-size:14.5px;font-weight:500}
+.st{display:inline-block;font:600 13px Poppins,sans-serif;border-radius:999px;padding:6px 12px;text-align:center}
+.st.g{background:var(--grn);color:#fff}.st.a{background:var(--saf);color:var(--ink)}.st.r{background:#b3261e;color:#fff}.st.n{background:#eee;color:var(--ink2)}
+@media (max-width:640px){.crow{grid-template-columns:1fr 1fr}.crow.head{display:none}.crow .nm{grid-column:1/-1}.crow>*:last-child{grid-column:1/-1}}
+</style>
+<section class="blk" id="s5"><div class="wrap">
+  <div class="kicker">Step 5 - 10 minutes, then weekly</div>
+  <h2>Review: the Friday scorecard</h2>
+  <p>Here is the status rule Duet will use. Compare where you should be by today with where you are. Try the calculator, then give the same rule to Duet.</p>
+  <div class="calc">
+    <h3>Scorecard calculator</h3>
+    <p class="sub">Green at 90% of pace or better, amber from 60% to 89%, red below 60%. Sample numbers shown.</p>
+    <div class="crow head"><span>Outcome</span><span>Should be at</span><span>Actual</span><span>Status</span></div>
+    <div class="crow"><span class="nm" data-f="o1">Sign 3 new retainer clients</span><input id="sc-p1" type="number" min="0" step="any" value="1" aria-label="Pace for outcome 1"><input id="sc-a1" type="number" min="0" step="any" value="1" aria-label="Actual for outcome 1"><span class="st n" id="sc-s1">-</span></div>
+    <div class="crow"><span class="nm" data-f="o2">Publish 12 case-study posts</span><input id="sc-p2" type="number" min="0" step="any" value="5" aria-label="Pace for outcome 2"><input id="sc-a2" type="number" min="0" step="any" value="4" aria-label="Actual for outcome 2"><span class="st n" id="sc-s2">-</span></div>
+    <div class="crow"><span class="nm" data-f="o3">Walk 5 days a week for 12 weeks</span><input id="sc-p3" type="number" min="0" step="any" value="25" aria-label="Pace for outcome 3"><input id="sc-a3" type="number" min="0" step="any" value="12" aria-label="Actual for outcome 3"><span class="st n" id="sc-s3">-</span></div>
+  </div>
+  <div class="code"><span class="lbl">Scorecard prompt</span><button class="copy" type="button">Copy prompt</button><pre id="p5">Every Friday, send me my scorecard. For each outcome show: actual against the pace I should be at by today, a status (green at 90% of pace or better, amber from 60% to 89%, red below 60%), a one-line reason, and one move for next week.
+
+End with the single outcome that most needs me next week, and why.
+
+If a number is a guess or is missing, mark it "unconfirmed" instead of scoring it.</pre></div>
+  <div class="code"><span class="lbl">30-day reset prompt</span><button class="copy" type="button">Copy prompt</button><pre id="p6">Every 30 days, run a reset. For each outcome tell me what to keep, change or drop, using my real pace so far. Propose new targets if the old ones are no longer realistic.
+
+Do not change my tracker or my targets until I approve each change.</pre></div>
+</div></section>
+
+<style>
+table.fx{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14.5px}
+.fx th{background:var(--cream);font:600 12px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:10px 14px}
+.fx td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.fx td:first-child{font-weight:600;width:34%}
+</style>
+<section class="blk" id="fix"><div class="wrap">
+  <div class="kicker">When it goes wrong</div>
+  <h2>Common snags and fixes</h2>
+  <p>How Duet reads context and decides when to nudge can vary. Correct it in plain words, and it adapts.</p>
+  <table class="fx">
+    <thead><tr><th>You notice</th><th>Say this to Duet</th></tr></thead>
+    <tbody>
+      <tr><td>Nudges feel too frequent</td><td>"Cut check-ins to Monday and Friday only until I say otherwise."</td></tr>
+      <tr><td>A number looks wrong</td><td>"Show me exactly where you read that number. Treat my sheet as the source of truth from now on."</td></tr>
+      <tr><td>Check-ins run long</td><td>"Hard limit of 100 words, number first, no pep talk."</td></tr>
+      <tr><td>Too many questions</td><td>"Ask at most one question per message, and skip it if you can find the answer yourself."</td></tr>
+      <tr><td>It drafted something you did not ask for</td><td>"Do not draft messages to other people unless I ask. Only report and propose moves for me."</td></tr>
+      <tr><td>It missed something urgent</td><td>Duet checks your connected accounts every few hours, not continuously. For anything time-sensitive, message it directly.</td></tr>
+      <tr><td>Check-ins stopped arriving</td><td>Background checks count toward your plan's usage limits. You may have reached one, so ask Duet what it is waiting on, and trim any check-in you do not need.</td></tr>
+      <tr><td>You want to stop or step back</td><td>Tell Duet to pause the check-ins, disconnect any app you no longer want it to see, and review the task list for what is still scheduled.</td></tr>
+      <tr><td>An outcome stopped mattering</td><td>"Drop outcome 3 from the scorecard. Keep a note that I dropped it and when."</td></tr>
+    </tbody>
+  </table>
+  <p class="rule"><b>Privacy habit:</b> connect only the apps your outcomes need, review what Duet proposes before approving, and disconnect anything you stop using.</p>
+</div></section>
+
+<style>
+.tally{position:sticky;top:56px;z-index:10;display:flex;align-items:center;gap:12px;background:var(--mint);border:1px solid #9fd39a;border-radius:999px;padding:8px 16px;font:600 14px Poppins,sans-serif;width:fit-content;margin:14px 0}
+.bar{width:110px;height:8px;background:#fff;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}
+</style>
+<section class="blk" id="done"><div class="wrap">
+  <div class="kicker">Finish line</div>
+  <h2>Are you done?</h2>
+  <p>Tick each one when it is true. Eight ticks and your tracker runs itself.</p>
+  <div class="tally" aria-live="polite"><span id="tl">0 of 8</span><span class="bar"><i id="tb"></i></span></div>
+  <div class="steps">
+    <label class="chk"><input type="checkbox" class="dn" id="d1"><div><b>Duet repeated my three outcomes correctly</b></div></label>
+    <label class="chk"><input type="checkbox" class="dn" id="d2"><div><b>Every outcome is a result with one number and a target</b></div></label>
+    <label class="chk"><input type="checkbox" class="dn" id="d3"><div><b>Each number has a source of truth</b></div></label>
+    <label class="chk"><input type="checkbox" class="dn" id="d4"><div><b>I know where my tracker is kept and can open it</b></div></label>
+    <label class="chk"><input type="checkbox" class="dn" id="d5"><div><b>Duet repeated my Monday, Wednesday and Friday rhythm back</b></div></label>
+    <label class="chk"><input type="checkbox" class="dn" id="d6"><div><b>I saw a sample Monday message and fixed its length</b></div></label>
+    <label class="chk"><input type="checkbox" class="dn" id="d7"><div><b>The scorecard rule is saved with Duet</b></div></label>
+    <label class="chk"><input type="checkbox" class="dn" id="d8"><div><b>A 30-day reset is in my calendar</b></div></label>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{margin-top:48px;background:var(--ink);color:#dfe2ff;padding:30px 0 40px;border-top:6px solid var(--saf)}
+footer .wrap{font-size:13.5px;line-height:1.7}
+footer b{font:600 16px Poppins,sans-serif;color:#fff;display:block;margin-bottom:6px}
+footer a{color:#ffc27a}
+footer p+p{margin-top:8px;color:#aab0e6}
+</style>
+<footer><div class="wrap">
+  <b>S8 Analytics &middot; learn.s8analytics.com</b>
+  <p>Original guide and method by S8 Analytics, free to read and share with credit. Version 1.1, December 2026.</p>
+  <p>This is an independent educational guide. Claude and Claude Duet are products of Anthropic. Duet's features, availability and screens may change. This guide is not affiliated with or endorsed by Anthropic, and it is not financial, legal or medical advice.</p>
+</div></footer>
+
+<style>
+@media print{
+  @page{size:A4;margin:12mm}
+  html{scroll-behavior:auto}
+  .nav,.copy,.tally,.tabs{display:none!important}
+  .pane[hidden]{display:block!important}
+  .hero{padding:26px 0 22px}.hero svg.chakra{width:300px;height:300px}
+  section.blk{padding-top:22px;break-inside:auto}
+  h2,.kicker{break-after:avoid}.blk>.wrap>p{break-after:avoid;break-inside:avoid;orphans:3;widows:3}
+  .grid4{grid-template-columns:repeat(4,1fr)}.card{padding:14px}
+  .card,.code,.day,.chk,.pane,.calc,table.fx tr{break-inside:avoid}
+  .pane+.pane{margin-top:8px}
+  .code pre{font-size:11.5px}
+  footer{margin-top:24px}
+}
+</style>
+<script>
+(function(){
+  // faint ashoka-style wheel in the hero
+  var s=document.getElementById('chakra'),h='<circle r="92" fill="none" stroke="currentColor" stroke-width="5"/><circle r="12" fill="currentColor"/>';
+  for(var i=0;i<24;i++){var a=i*Math.PI/12;h+='<line x1="'+(14*Math.cos(a)).toFixed(2)+'" y1="'+(14*Math.sin(a)).toFixed(2)+'" x2="'+(88*Math.cos(a)).toFixed(2)+'" y2="'+(88*Math.sin(a)).toFixed(2)+'" stroke="currentColor" stroke-width="2.4"/>';}
+  s.innerHTML=h;
+
+  // fill-in-once fields
+  var inputs=[].slice.call(document.querySelectorAll('[data-k]'));
+  function fill(){inputs.forEach(function(el){var k=el.getAttribute('data-k'),v=el.value.trim()||el.defaultValue;
+    [].forEach.call(document.querySelectorAll('[data-f="'+k+'"]'),function(t){t.textContent=v;});});}
+  inputs.forEach(function(el){el.addEventListener('input',fill);});
+
+  // copy buttons
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){b.addEventListener('click',function(){
+    var pre=b.parentNode.querySelector('pre'),txt=pre.innerText;
+    function ok(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy prompt';b.classList.remove('ok');},1800);}
+    function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='Press copy';setTimeout(function(){b.textContent='Copy prompt';},2200);}
+    try{navigator.clipboard.writeText(txt).then(ok,sel);}catch(e){sel();}
+  });});
+
+  // goal-type tabs
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);document.getElementById('g-'+j).hidden=j!==i;});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i);});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;pick(n);tabs[n].focus();}});});
+
+  // scorecard calculator
+  function score(){for(var i=1;i<=3;i++){var p=parseFloat(document.getElementById('sc-p'+i).value),a=parseFloat(document.getElementById('sc-a'+i).value),el=document.getElementById('sc-s'+i);
+    if(!(p>0)||isNaN(a)){el.className='st n';el.textContent='-';continue;}
+    var r=a/p*100;el.className='st '+(r>=90?'g':r>=60?'a':'r');el.textContent=(r>=90?'Green':r>=60?'Amber':'Red')+' '+Math.round(r)+'%';}}
+  [].forEach.call(document.querySelectorAll('.crow input'),function(e){e.addEventListener('input',score);});
+
+  // checklist tally
+  var dn=[].slice.call(document.querySelectorAll('.dn'));
+  function tally(){var n=dn.filter(function(c){return c.checked;}).length;document.getElementById('tl').textContent=n+' of '+dn.length;document.getElementById('tb').style.width=(n/dn.length*100)+'%';}
+  dn.forEach(function(c){c.addEventListener('change',tally);});
+
+  fill();score();tally();
+  window.addEventListener('claude:restored',function(){fill();score();tally();});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { listPublishedCourses } from "@/lib/queries";
 import { AiCourseList } from "@/components/ai-portal/ai-course-list";
+import { GUIDES, GuideCard } from "@/components/guide-card";
 
 export const dynamic = "force-dynamic";
 
 export default async function AiPortalHome() {
   const courses = (await listPublishedCourses("ai")).sort((a, b) => a.title.localeCompare(b.title));
   const first = courses[0];
+  const guides = GUIDES.filter((g) => g.categoryId === "ai");
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:px-7">
@@ -24,6 +26,20 @@ export default async function AiPortalHome() {
           </Link>
         )}
       </div>
+
+      {guides.length > 0 && (
+        <>
+          <h2 className="mt-8 text-lg font-bold text-s8-navy">Free guides</h2>
+          <p className="mb-3 text-xs text-slate-500">
+            {guides.length} {guides.length === 1 ? "guide" : "guides"}, open to everyone
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {guides.map((g) => (
+              <GuideCard key={g.slug} guide={g} />
+            ))}
+          </div>
+        </>
+      )}
 
       <h2 className="mt-8 text-lg font-bold text-s8-navy">Courses</h2>
       <p className="mb-3 text-xs text-slate-500">

@@ -3,6 +3,7 @@ import { listPublishedCourses, getInstructor } from "@/lib/queries";
 import { CourseCard } from "@/components/course-card";
 import { CATEGORIES, categoryHref } from "@/lib/types";
 import Link from "next/link";
+import { GUIDES, GuideCard } from "@/components/guide-card";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,8 @@ export default async function CoursesPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { category } = await searchParams;
-  const courses = await listPublishedCourses(category);
+  // Academy-only courses (e.g. Quantum AI) appear in their own academy tab, not in the unfiltered "All" list.
+  const courses = (await listPublishedCourses(category)).filter((c) => category || !c.academyOnly);
   const instructorNames = new Map<string, string>();
   for (const c of courses) {
     if (!instructorNames.has(c.instructorId)) {
@@ -41,6 +43,8 @@ export default async function CoursesPage({
       instructorNames.set(c.instructorId, instructor?.publicProfile.displayName ?? "S8 Instructor");
     }
   }
+
+  const guides = category ? GUIDES.filter((g) => g.categoryId === category) : [];
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
@@ -63,11 +67,19 @@ export default async function CoursesPage({
         ))}
       </div>
 
-      {courses.length === 0 ? (
+      {guides.length > 0 && (
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {guides.map((g) => (
+            <GuideCard key={g.slug} guide={g} />
+          ))}
+        </div>
+      )}
+
+      {courses.length === 0 && guides.length === 0 ? (
         <p className="mt-10 text-sm text-slate-500">
           No published courses yet in this category. Run the seed script (see README) to populate demo data.
         </p>
-      ) : (
+      ) : courses.length === 0 ? null : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
             <CourseCard key={course.courseId} course={course} instructorName={instructorNames.get(course.instructorId)} />

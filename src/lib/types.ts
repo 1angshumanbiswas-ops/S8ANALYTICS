@@ -85,6 +85,13 @@ export interface Course {
   };
   thumbnailUrl?: string;
   previewVideoUrl?: string;
+  // true = listed only inside its own academy tab (e.g. /ai), hidden from the unfiltered /courses "All" list
+  academyOnly?: boolean;
+  // true = the next module unlocks only after the previous module's lab, quiz and assignment are complete
+  sequentialModules?: boolean;
+  requiresCourseId?: string; // learner must complete every lesson of this course first
+  // Set when this course is one level of a multi-level program; the certificate is awarded at program level
+  program?: { id: string; title: string; level: number; totalLevels: number };
   outcomes: string[];
   prerequisites: string[];
   createdAt: string;
@@ -104,6 +111,16 @@ export interface Lesson {
   previewFlag: boolean;
   completionRule: "view" | "watch_90pct" | "submit";
   order: number;
+  // Optional inline content (used by text/assignment lessons and quizzes; contentRef is then "inline://...")
+  body?: string; // Markdown
+  questions?: QuizQuestion[]; // quiz lessons; the answer key is server-side only (quiz_keys collection)
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: Record<string, string>; // { A: "...", B: "..." }
+  points: number;
 }
 
 export interface Enrolment {
