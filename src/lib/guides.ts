@@ -1,4 +1,4 @@
-// Free guides for signed-in learners. The files live in /private-guides/<slug>/ (NOT in /public), and
+// Guides for signed-in learners. The files live in /private-guides/<slug>/ (NOT in /public), and
 // are only served by /api/guides/<slug> after the visitor's Firebase sign-in token is verified.
 
 export interface Guide {
@@ -8,9 +8,20 @@ export interface Guide {
   categoryId: string;
   pdfFile: string;
   icon?: string; // optional app icon shown on this card only (kept in /public/guides/<slug>/)
+  note?: string; // optional small disclaimer shown under the card
 }
 
-// The Claude Duet guide moved to Topmate as a paid PDF, so there are no free guides right now.
-// Leaving this list empty hides the "Free guides" section and the /guides pages; /api/guides returns 404.
-// To add a free guide again, put its files in /private-guides/<slug>/ and add an entry here.
-export const GUIDES: Guide[] = [];
+// Guides for signed-in learners. The Claude Duet guide moved to Topmate as a paid PDF.
+// An empty list hides the guides section and the /guides pages; /api/guides returns 404.
+// To add a guide, put its files in /private-guides/<slug>/ (index.html + the PDF) and add an entry here.
+export const GUIDES: Guide[] = [
+  {
+    slug: "chatgpt-for-students",
+    title: "ChatGPT for Students",
+    blurb:
+      "A 9-module workbook for college beginners: write precise prompts, check claims against sources, and defend a short project in your own words.",
+    categoryId: "ai",
+    pdfFile: "ChatGPT-for-Students.pdf",
+    note: "Independent workbook by S8 Analytics. ChatGPT is an OpenAI name; not affiliated or endorsed.",
+  },
+];

@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/auth-context";
 import { GUIDES } from "@/lib/guides";
 import { downloadGuidePdf } from "@/components/guide-card";
 
-// Opens a free guide inside the site, for signed-in learners only. The guide's HTML is fetched with the
+// Opens a guide inside the site, for signed-in learners only. The guide's HTML is fetched with the
 // learner's sign-in token and shown in a sandboxed frame, so the file is never publicly reachable.
 export default function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
@@ -49,7 +49,7 @@ export default function GuidePage({ params }: { params: Promise<{ slug: string }
     return (
       <main className="mx-auto max-w-xl px-6 py-16">
         <h1 className="text-2xl font-semibold text-slate-900">{guide.title}</h1>
-        <p className="mt-3 text-slate-600">This free guide is for signed-in learners. Sign in or create a free account to open it.</p>
+        <p className="mt-3 text-slate-600">This guide is for signed-in learners. Sign in or create an account to open it.</p>
         <div className="mt-6 flex gap-3">
           <Link href={`/sign-in?next=/guides/${guide.slug}`} className="rounded-md bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800">Sign in</Link>
           <Link href={`/sign-up?next=/guides/${guide.slug}`} className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-emerald-300">Sign up</Link>
